@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+{% block title %}Login – HonourableLink Mbale{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center py-5" style="background:linear-gradient(135deg,#1a4d1a,#1a1a2e);">
+  <div class="card p-4" style="width:100%;max-width:420px;border-radius:16px;">
+    <div class="text-center mb-4">
+      <div style="font-size:3rem;color:var(--green);"><i class="fas fa-landmark"></i></div>
+      <h4 class="fw-bold mt-2">HonourableLink</h4>
+      <p class="text-muted small">Mbale District Civic Portal</p>
+    </div>
+    <h5 class="fw-bold mb-3">Sign In</h5>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-user"></i></span>
+          {{ form.username }}
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+          {{ form.password }}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+        <i class="fas fa-sign-in-alt me-2"></i>Login
+      </button>
+    </form>
+    <div class="text-center mt-4">
+      <small class="text-muted">Don't have an account? Contact your Local Council office.</small>
+    </div>
+    <hr>
+    <div class="text-center">
+      <a href="{% url 'home' %}" class="text-muted small"><i class="fas fa-arrow-left me-1"></i>Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

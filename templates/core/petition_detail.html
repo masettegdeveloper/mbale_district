@@ -1,0 +1,101 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ petition.title }} – HonourableLink{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{% url 'petitions' %}" class="btn btn-outline-light btn-sm mb-3">
+      <i class="fas fa-arrow-left me-1"></i>Back to Petitions
+    </a>
+    <h1>{{ petition.title }}</h1>
+    <div class="d-flex gap-2 mt-1">
+      <span class="badge badge-{{ petition.status }} text-white" style="font-size:.9rem;">{{ petition.get_status_display }}</span>
+      {% if petition.constituency %}
+      <span class="badge bg-light text-dark" style="font-size:.9rem;"><i class="fas fa-map-marker-alt me-1 text-success"></i>{{ petition.constituency }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <!-- Petition body -->
+      <div class="card mb-4">
+        <div class="card-header bg-green text-white"><i class="fas fa-file-alt me-2"></i>Petition</div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <div class="fw-semibold">{{ petition.submitter.get_full_name|default:petition.submitter.username }}</div>
+              <div class="text-muted small">{{ petition.created_at|date:"d M Y, g:i A" }}</div>
+            </div>
+          </div>
+          <p>{{ petition.body }}</p>
+        </div>
+      </div>
+
+      <!-- Response -->
+      {% if petition.response %}
+      <div class="card mb-4" style="border-left:4px solid var(--green);">
+        <div class="card-header" style="background:#e8f5e9;"><i class="fas fa-reply me-2 text-success"></i><span class="text-success fw-semibold">Official Response</span></div>
+        <div class="card-body">
+          <p class="mb-0">{{ petition.response }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Response form for leaders -->
+      {% if can_respond and resp_form %}
+      <div class="card">
+        <div class="card-header bg-green text-white"><i class="fas fa-pen me-2"></i>Respond to Petition</div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Update Status</label>
+              {{ resp_form.status }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Response</label>
+              {{ resp_form.response }}
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save me-2"></i>Save Response
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Sidebar info -->
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header bg-green text-white"><i class="fas fa-info-circle me-2"></i>Details</div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <tr>
+              <td class="text-muted small fw-semibold">Submitted by</td>
+              <td class="small">{{ petition.submitter.get_full_name|default:petition.submitter.username }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Date</td>
+              <td class="small">{{ petition.created_at|date:"d M Y" }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Status</td>
+              <td><span class="badge badge-{{ petition.status }} text-white">{{ petition.get_status_display }}</span></td>
+            </tr>
+            {% if petition.constituency %}
+            <tr>
+              <td class="text-muted small fw-semibold">Constituency</td>
+              <td class="small">{{ petition.constituency }}</td>
+            </tr>
+            {% endif %}
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

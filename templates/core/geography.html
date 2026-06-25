@@ -1,0 +1,118 @@
+{% extends 'core/base.html' %}
+{% block title %}District Geography – HonourableLink Mbale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-map me-2"></i>District Geography</h1>
+    <p class="mb-0" style="color:rgba(255,255,255,.8);">Explore Mbale District – Constituencies, Sub-Counties, Parishes and Villages</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- LC Structure explanation -->
+  <div class="card mb-4">
+    <div class="card-header bg-green text-white fw-semibold"><i class="fas fa-layer-group me-2"></i>Local Council (LC) Structure</div>
+    <div class="card-body">
+      <div class="row g-3 text-center">
+        <div class="col">
+          <div class="p-3 rounded" style="background:#e8f5e9;">
+            <div style="font-size:1.5rem;color:var(--green)"><i class="fas fa-city"></i></div>
+            <div class="fw-bold small mt-1">LCV</div>
+            <div class="text-muted" style="font-size:.75rem;">District</div>
+          </div>
+        </div>
+        <div class="col-auto d-flex align-items-center"><i class="fas fa-chevron-right text-muted"></i></div>
+        <div class="col">
+          <div class="p-3 rounded" style="background:#e3f2fd;">
+            <div style="font-size:1.5rem;color:#0d6efd"><i class="fas fa-landmark"></i></div>
+            <div class="fw-bold small mt-1">LCIV</div>
+            <div class="text-muted" style="font-size:.75rem;">County / Constituency</div>
+          </div>
+        </div>
+        <div class="col-auto d-flex align-items-center"><i class="fas fa-chevron-right text-muted"></i></div>
+        <div class="col">
+          <div class="p-3 rounded" style="background:#f3e5f5;">
+            <div style="font-size:1.5rem;color:#6f42c1"><i class="fas fa-map"></i></div>
+            <div class="fw-bold small mt-1">LCIII</div>
+            <div class="text-muted" style="font-size:.75rem;">Sub-County</div>
+          </div>
+        </div>
+        <div class="col-auto d-flex align-items-center"><i class="fas fa-chevron-right text-muted"></i></div>
+        <div class="col">
+          <div class="p-3 rounded" style="background:#fff3e0;">
+            <div style="font-size:1.5rem;color:#fd7e14"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="fw-bold small mt-1">LCII</div>
+            <div class="text-muted" style="font-size:.75rem;">Parish</div>
+          </div>
+        </div>
+        <div class="col-auto d-flex align-items-center"><i class="fas fa-chevron-right text-muted"></i></div>
+        <div class="col">
+          <div class="p-3 rounded" style="background:#fce4ec;">
+            <div style="font-size:1.5rem;color:#dc3545"><i class="fas fa-home"></i></div>
+            <div class="fw-bold small mt-1">LCI</div>
+            <div class="text-muted" style="font-size:.75rem;">Village</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geographic tree -->
+  <div class="geo-tree">
+    {% for const in constituencies %}
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center" style="background:var(--green);color:#fff;">
+        <span style="font-size:1.1rem;font-weight:700;"><i class="fas fa-landmark me-2"></i>{{ const.name }} Constituency</span>
+        <span class="badge bg-warning text-dark">LCIV / Constituency</span>
+      </div>
+      <div class="card-body">
+        {% for sc in const.subcounties.all %}
+        <div class="subcounty-block mb-3">
+          <div class="d-flex align-items-center mb-2">
+            <i class="fas fa-map text-primary me-2"></i>
+            <span class="fw-bold">{{ sc.name }}</span>
+            <span class="badge bg-primary ms-2" style="font-size:.7rem;">Sub-County (LCIII)</span>
+          </div>
+          <div class="row g-2 ms-3">
+            {% for parish in sc.parishes.all %}
+            <div class="col-md-6">
+              <div class="parish-block">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="fas fa-map-marked-alt text-warning me-2" style="font-size:.85rem;"></i>
+                  <span class="fw-semibold small">{{ parish.name }}</span>
+                  <span class="badge bg-warning text-dark ms-2" style="font-size:.65rem;">Parish (LCII)</span>
+                </div>
+                <div class="ms-3">
+                  {% for village in parish.villages.all %}
+                  <span class="badge bg-light text-dark me-1 mb-1" style="font-size:.72rem;">
+                    <i class="fas fa-home me-1 text-danger"></i>{{ village.name }}
+                  </span>
+                  {% empty %}
+                  <span class="text-muted" style="font-size:.75rem;">No villages added</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+              <span class="text-muted small">No parishes added yet.</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% empty %}
+        <p class="text-muted small mb-0">No sub-counties added yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-5">
+      <i class="fas fa-map text-muted" style="font-size:4rem;"></i>
+      <h4 class="text-muted mt-3">No geography data yet</h4>
+      <p class="text-muted">Add constituencies in the admin panel to get started.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

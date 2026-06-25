@@ -1,0 +1,98 @@
+{% extends 'core/base.html' %}
+{% block title %}Projects – HonourableLink Mbale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <h1><i class="fas fa-hard-hat me-2"></i>Development Projects</h1>
+      <p class="mb-0" style="color:rgba(255,255,255,.8);">Ongoing and planned projects across Mbale District</p>
+    </div>
+    {% if user.is_authenticated and user.role != 'citizen' %}
+    <a href="{% url 'project_create' %}" class="btn btn-warning">
+      <i class="fas fa-plus me-2"></i>Add Project
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Constituency</label>
+          <select name="constituency" class="form-select">
+            <option value="">All Constituencies</option>
+            {% for c in constituencies %}
+            <option value="{{ c.pk }}" {% if const_filter == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Status</label>
+          <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search me-1"></i>Filter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if projects %}
+  <div class="row g-4">
+    {% for p in projects %}
+    <div class="col-md-6 col-lg-4">
+      <a href="{% url 'project_detail' p.pk %}" class="text-decoration-none">
+        <div class="card h-100">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-semibold text-dark" style="max-width:70%;">{{ p.title }}</span>
+            <span class="badge badge-{{ p.status }} text-white">{{ p.get_status_display }}</span>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small mb-3">{{ p.description|truncatewords:20 }}</p>
+            <div class="row g-2 text-center">
+              {% if p.budget %}
+              <div class="col-6">
+                <div class="p-2 rounded" style="background:#f8f9fa;">
+                  <div class="small text-muted">Budget</div>
+                  <div class="fw-bold small text-success">UGX {{ p.budget|floatformat:0 }}</div>
+                </div>
+              </div>
+              {% endif %}
+              {% if p.start_date %}
+              <div class="col-6">
+                <div class="p-2 rounded" style="background:#f8f9fa;">
+                  <div class="small text-muted">Start Date</div>
+                  <div class="fw-bold small">{{ p.start_date|date:"M Y" }}</div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+            <small class="text-muted">{{ p.author.get_full_name|default:p.author.username }}</small>
+            {% if p.constituency %}
+            <small class="text-success"><i class="fas fa-map-marker-alt me-1"></i>{{ p.constituency }}</small>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="fas fa-hard-hat text-muted" style="font-size:4rem;"></i>
+    <h4 class="text-muted mt-3">No projects found</h4>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

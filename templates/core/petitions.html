@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block title %}Petitions – HonourableLink Mbale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <h1><i class="fas fa-file-alt me-2"></i>Petitions</h1>
+      <p class="mb-0" style="color:rgba(255,255,255,.8);">Concerns raised by citizens to their leaders</p>
+    </div>
+    <a href="{% url 'petition_create' %}" class="btn btn-warning">
+      <i class="fas fa-plus me-2"></i>Submit Petition
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+  {% if petitions %}
+  <div class="row g-4">
+    {% for p in petitions %}
+    <div class="col-md-6">
+      <a href="{% url 'petition_detail' p.pk %}" class="text-decoration-none">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h6 class="fw-bold text-dark mb-0">{{ p.title }}</h6>
+              <span class="badge badge-{{ p.status }} text-white ms-2">{{ p.get_status_display }}</span>
+            </div>
+            <p class="text-muted small mb-3">{{ p.body|truncatewords:20 }}</p>
+            <hr class="my-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-success fw-semibold">{{ p.submitter.get_full_name|default:p.submitter.username }}</div>
+                <div class="text-muted" style="font-size:.75rem;">{{ p.created_at|date:"d M Y" }}</div>
+              </div>
+              {% if p.constituency %}
+              <span class="badge bg-light text-dark"><i class="fas fa-map-marker-alt me-1 text-success"></i>{{ p.constituency }}</span>
+              {% endif %}
+            </div>
+            {% if p.response %}
+            <div class="mt-2 p-2 rounded" style="background:#e8f5e9;border-left:3px solid var(--green);">
+              <small class="text-success fw-semibold"><i class="fas fa-reply me-1"></i>Response received</small>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="fas fa-file-alt text-muted" style="font-size:4rem;"></i>
+    <h4 class="text-muted mt-3">No petitions yet</h4>
+    <p class="text-muted">Be the first to submit a concern to your leader.</p>
+    <a href="{% url 'petition_create' %}" class="btn btn-primary mt-2">Submit a Petition</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

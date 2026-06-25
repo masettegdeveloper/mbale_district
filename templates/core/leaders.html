@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+{% block title %}Leaders Directory – HonourableLink Mbale{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1><i class="fas fa-users me-2"></i>Leaders Directory</h1>
+    <p class="mb-0" style="color:rgba(255,255,255,.8);">All elected and appointed leaders of Mbale District</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Filter by Role</label>
+          <select name="role" class="form-select">
+            <option value="">All Roles</option>
+            {% for value, label in role_choices %}
+            <option value="{{ value }}" {% if role_filter == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Filter by Constituency</label>
+          <select name="constituency" class="form-select">
+            <option value="">All Constituencies</option>
+            {% for c in constituencies %}
+            <option value="{{ c.pk }}" {% if const_filter == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fas fa-search me-2"></i>Filter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Results -->
+  {% if leaders %}
+  <div class="row g-4">
+    {% for leader in leaders %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <a href="{% url 'leader_detail' leader.pk %}" class="text-decoration-none">
+        <div class="card leader-card text-center p-4 h-100">
+          <div class="d-flex justify-content-center mb-3">
+            {% if leader.photo %}
+              <img src="{{ leader.photo.url }}" class="avatar" alt="{{ leader.get_full_name }}">
+            {% else %}
+              <div class="avatar-placeholder">
+                {{ leader.first_name|slice:":1"|upper }}{{ leader.last_name|slice:":1"|upper }}
+              </div>
+            {% endif %}
+          </div>
+          <h6 class="fw-bold text-dark mb-1">{{ leader.get_full_name|default:leader.username }}</h6>
+          <span class="badge bg-success role-badge mb-2">{{ leader.get_role_display }}</span>
+          {% if leader.constituency %}
+          <p class="text-muted small mb-1"><i class="fas fa-map-marker-alt me-1 text-success"></i>{{ leader.constituency }}</p>
+          {% endif %}
+          {% if leader.phone %}
+          <p class="text-muted small mb-0"><i class="fas fa-phone me-1"></i>{{ leader.phone }}</p>
+          {% endif %}
+          <div class="mt-2">
+            <span class="badge bg-light text-dark" style="font-size:.7rem;">
+              <i class="fas fa-globe me-1"></i>{{ leader.get_scope_label }}
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="fas fa-users text-muted" style="font-size:4rem;"></i>
+    <h4 class="text-muted mt-3">No leaders found</h4>
+    <p class="text-muted">Try adjusting your filters.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

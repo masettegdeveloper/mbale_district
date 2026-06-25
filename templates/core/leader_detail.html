@@ -1,0 +1,144 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ leader.get_full_name }} – HonourableLink{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{% url 'leaders' %}" class="btn btn-outline-light btn-sm mb-3">
+      <i class="fas fa-arrow-left me-1"></i>Back to Leaders
+    </a>
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+      {% if leader.photo %}
+        <img src="{{ leader.photo.url }}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);">
+      {% else %}
+        <div style="width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;border:4px solid var(--gold);">
+          {{ leader.first_name|slice:":1"|upper }}{{ leader.last_name|slice:":1"|upper }}
+        </div>
+      {% endif %}
+      <div>
+        <h1 class="mb-1">{{ leader.get_full_name|default:leader.username }}</h1>
+        <span class="badge bg-warning text-dark me-2" style="font-size:.9rem;">{{ leader.get_role_display }}</span>
+        <span class="badge bg-light text-dark" style="font-size:.9rem;">{{ leader.get_scope_label }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Info -->
+    <div class="col-lg-4">
+      <div class="card mb-4">
+        <div class="card-header bg-green text-white"><i class="fas fa-id-card me-2"></i>Profile</div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <tr>
+              <td class="text-muted small fw-semibold">Role</td>
+              <td class="small">{{ leader.get_role_display }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Scope</td>
+              <td class="small">{{ leader.get_scope_label }}</td>
+            </tr>
+            {% if leader.constituency %}
+            <tr>
+              <td class="text-muted small fw-semibold">Constituency</td>
+              <td class="small">{{ leader.constituency }}</td>
+            </tr>
+            {% endif %}
+            {% if leader.subcounty %}
+            <tr>
+              <td class="text-muted small fw-semibold">Sub-County</td>
+              <td class="small">{{ leader.subcounty }}</td>
+            </tr>
+            {% endif %}
+            {% if leader.parish %}
+            <tr>
+              <td class="text-muted small fw-semibold">Parish</td>
+              <td class="small">{{ leader.parish }}</td>
+            </tr>
+            {% endif %}
+            {% if leader.village %}
+            <tr>
+              <td class="text-muted small fw-semibold">Village</td>
+              <td class="small">{{ leader.village }}</td>
+            </tr>
+            {% endif %}
+            {% if leader.phone %}
+            <tr>
+              <td class="text-muted small fw-semibold">Phone</td>
+              <td class="small"><a href="tel:{{ leader.phone }}">{{ leader.phone }}</a></td>
+            </tr>
+            {% endif %}
+            {% if leader.email %}
+            <tr>
+              <td class="text-muted small fw-semibold">Email</td>
+              <td class="small"><a href="mailto:{{ leader.email }}">{{ leader.email }}</a></td>
+            </tr>
+            {% endif %}
+          </table>
+        </div>
+      </div>
+
+      {% if leader.bio %}
+      <div class="card">
+        <div class="card-header bg-green text-white"><i class="fas fa-info-circle me-2"></i>About</div>
+        <div class="card-body">
+          <p class="mb-0 small">{{ leader.bio }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Projects & Notices -->
+    <div class="col-lg-8">
+      <!-- Projects -->
+      <div class="card mb-4">
+        <div class="card-header bg-green text-white d-flex justify-content-between">
+          <span><i class="fas fa-hard-hat me-2"></i>Projects by {{ leader.first_name }}</span>
+          <a href="{% url 'projects' %}" class="btn btn-sm btn-outline-light">All Projects</a>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for p in projects %}
+            <li class="list-group-item">
+              <a href="{% url 'project_detail' p.pk %}" class="text-decoration-none">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-semibold text-dark">{{ p.title }}</div>
+                    <div class="text-muted small">{{ p.description|truncatewords:12 }}</div>
+                  </div>
+                  <span class="badge badge-{{ p.status }} text-white ms-3">{{ p.get_status_display }}</span>
+                </div>
+              </a>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted small">No projects posted yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Notices -->
+      <div class="card">
+        <div class="card-header bg-green text-white d-flex justify-content-between">
+          <span><i class="fas fa-bullhorn me-2"></i>Notices by {{ leader.first_name }}</span>
+          <a href="{% url 'notices' %}" class="btn btn-sm btn-outline-light">All Notices</a>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for n in notices %}
+            <li class="list-group-item">
+              <div class="fw-semibold small text-dark">{{ n.title }}</div>
+              <div class="text-muted" style="font-size:.75rem;">{{ n.created_at|date:"d M Y" }} · {{ n.body|truncatewords:15 }}</div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted small">No notices posted yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

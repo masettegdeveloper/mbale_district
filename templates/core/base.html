@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}HonourableLink – Mbale District{% endblock %}</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --green:  #2d6a2d;
+    --gold:   #c8a000;
+    --dark:   #1a1a2e;
+    --light:  #f8f9fa;
+  }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+  
+  /* Navbar */
+  .navbar { background: var(--green); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .navbar-brand { color: #fff !important; font-weight: 700; font-size: 1.3rem; }
+  .navbar-brand span { color: var(--gold); }
+  .nav-link { color: rgba(255,255,255,.85) !important; }
+  .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+  .navbar-toggler { border-color: rgba(255,255,255,.5); }
+
+  /* Sidebar */
+  .sidebar { background: #fff; border-radius: 12px; padding: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 80px; }
+  .sidebar .nav-link { color: #444; padding: .55rem 1.2rem; border-radius: 8px; margin: 2px 8px; }
+  .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(45,106,45,.1); color: var(--green); }
+  .sidebar .nav-link i { width: 20px; }
+
+  /* Cards */
+  .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.07); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .card-header { border-radius: 12px 12px 0 0 !important; font-weight: 600; }
+
+  /* Stat cards */
+  .stat-card { border-radius: 12px; padding: 1.2rem 1.4rem; color: #fff; }
+  .stat-card .icon { font-size: 2rem; opacity: .8; }
+  .stat-card .number { font-size: 2rem; font-weight: 700; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--green) 0%, #1a4d1a 60%, var(--dark) 100%); color: #fff; padding: 5rem 0; }
+  .hero h1 { font-size: 2.8rem; font-weight: 700; }
+  .hero .gold { color: var(--gold); }
+  .hero .badge-role { background: rgba(200,160,0,.2); border: 1px solid var(--gold); color: var(--gold); border-radius: 20px; padding: .3rem .9rem; font-size: .8rem; }
+
+  /* Leader card */
+  .leader-card .avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+  .leader-card .avatar-placeholder { width: 80px; height: 80px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; border: 3px solid var(--gold); }
+  .role-badge { font-size: .72rem; padding: .25rem .6rem; }
+
+  /* Status badges */
+  .badge-planned    { background: #6c757d; }
+  .badge-ongoing    { background: #0d6efd; }
+  .badge-completed  { background: #198754; }
+  .badge-stalled    { background: #dc3545; }
+  .badge-open       { background: #fd7e14; }
+  .badge-reviewed   { background: #0d6efd; }
+  .badge-resolved   { background: #198754; }
+
+  /* Footer */
+  footer { background: var(--dark); color: rgba(255,255,255,.7); padding: 2rem 0; margin-top: 3rem; }
+  footer a { color: var(--gold); }
+
+  /* Misc */
+  .section-title { color: var(--green); font-weight: 700; border-left: 4px solid var(--gold); padding-left: .8rem; }
+  .btn-primary { background: var(--green); border-color: var(--green); }
+  .btn-primary:hover { background: #1e4d1e; border-color: #1e4d1e; }
+  .btn-outline-primary { color: var(--green); border-color: var(--green); }
+  .btn-outline-primary:hover { background: var(--green); border-color: var(--green); }
+  .text-gold { color: var(--gold); }
+  .bg-green { background: var(--green); }
+
+  /* Geography tree */
+  .geo-tree .constituency-block { border-left: 4px solid var(--gold); padding-left: 1rem; margin-bottom: 1.5rem; }
+  .geo-tree .subcounty-block { border-left: 3px solid var(--green); padding-left: .8rem; margin: .5rem 0; }
+  .geo-tree .parish-block { border-left: 2px solid #ccc; padding-left: .6rem; margin: .3rem 0; }
+
+  .page-header { background: var(--green); color: #fff; padding: 2rem 0; margin-bottom: 2rem; }
+  .page-header h1 { font-size: 1.8rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <i class="fas fa-landmark me-2"></i>Honourable<span>Link</span>
+      <small class="d-block" style="font-size:.65rem;font-weight:400;color:rgba(255,255,255,.7);">Mbale District, Uganda</small>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="{% url 'leaders' %}"><i class="fas fa-users me-1"></i>Leaders</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'notices' %}"><i class="fas fa-bullhorn me-1"></i>Notices</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'projects' %}"><i class="fas fa-hard-hat me-1"></i>Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'geography' %}"><i class="fas fa-map me-1"></i>Geography</a></li>
+        {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'petitions' %}"><i class="fas fa-file-alt me-1"></i>Petitions</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            <i class="fas fa-user-circle me-1"></i>{{ user.get_full_name|default:user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><span class="dropdown-item-text small text-muted">{{ user.get_role_display }}</span></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a></li>
+            <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-cog me-2"></i>Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item ms-2">
+          <a class="btn btn-outline-light btn-sm px-3" href="{% url 'login' %}">Login</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="container mt-3">
+  {% for msg in messages %}
+  <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show" role="alert">
+    {{ msg }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h6 class="text-white">HonourableLink – Mbale</h6>
+        <p class="small">Connecting citizens with their elected leaders in Mbale District, Eastern Uganda.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Constituencies</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#">Bungokho North</a></li>
+          <li><a href="#">Bungokho South</a></li>
+          <li><a href="#">Bungokho Central</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="text-white">Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{% url 'leaders' %}">Leaders Directory</a></li>
+          <li><a href="{% url 'projects' %}">Development Projects</a></li>
+          <li><a href="{% url 'geography' %}">District Geography</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,.2)">
+    <p class="text-center small mb-0">© 2025 HonourableLink – Mbale District. Built for civic transparency.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

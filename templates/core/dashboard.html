@@ -1,0 +1,190 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard – HonourableLink{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3">
+      {% if user.photo %}
+        <img src="{{ user.photo.url }}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);">
+      {% else %}
+        <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.6rem;border:3px solid var(--gold);">
+          {{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+        </div>
+      {% endif %}
+      <div>
+        <h1 class="mb-0">Welcome, {{ user.get_full_name|default:user.username }}</h1>
+        <div class="mt-1">
+          <span class="badge bg-warning text-dark me-2">{{ user.get_role_display }}</span>
+          <span class="small" style="color:rgba(255,255,255,.8);"><i class="fas fa-map-marker-alt me-1"></i>Scope: {{ user.get_scope_label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+
+  <!-- Quick actions -->
+  <div class="row g-3 mb-4">
+    {% if user.role != 'citizen' %}
+    <div class="col-6 col-md-3">
+      <a href="{% url 'notice_create' %}" class="btn btn-primary w-100 py-3">
+        <i class="fas fa-plus-circle d-block mb-1" style="font-size:1.5rem;"></i>Post Notice
+      </a>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="{% url 'project_create' %}" class="btn btn-success w-100 py-3">
+        <i class="fas fa-hard-hat d-block mb-1" style="font-size:1.5rem;"></i>Add Project
+      </a>
+    </div>
+    {% endif %}
+    <div class="col-6 col-md-3">
+      <a href="{% url 'petition_create' %}" class="btn btn-warning w-100 py-3">
+        <i class="fas fa-file-alt d-block mb-1" style="font-size:1.5rem;"></i>New Petition
+      </a>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="{% url 'profile' %}" class="btn btn-outline-secondary w-100 py-3">
+        <i class="fas fa-user-cog d-block mb-1" style="font-size:1.5rem;"></i>My Profile
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats (district/constituency leaders) -->
+  {% if stats %}
+  <div class="row g-3 mb-4">
+    {% if stats.constituencies %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:var(--green);">
+        <div class="icon"><i class="fas fa-landmark"></i></div>
+        <div class="number">{{ stats.constituencies }}</div>
+        <div class="small">Constituencies</div>
+      </div>
+    </div>
+    {% endif %}
+    {% if stats.subcounties %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:#0d6efd;">
+        <div class="icon"><i class="fas fa-map"></i></div>
+        <div class="number">{{ stats.subcounties }}</div>
+        <div class="small">Sub-Counties</div>
+      </div>
+    </div>
+    {% endif %}
+    {% if stats.parishes %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:#6f42c1;">
+        <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="number">{{ stats.parishes }}</div>
+        <div class="small">Parishes</div>
+      </div>
+    </div>
+    {% endif %}
+    {% if stats.villages %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:#fd7e14;">
+        <div class="icon"><i class="fas fa-home"></i></div>
+        <div class="number">{{ stats.villages }}</div>
+        <div class="small">Villages</div>
+      </div>
+    </div>
+    {% endif %}
+    {% if stats.leaders %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:var(--gold);color:#1a1a2e;">
+        <div class="icon"><i class="fas fa-users"></i></div>
+        <div class="number">{{ stats.leaders }}</div>
+        <div class="small">Leaders</div>
+      </div>
+    </div>
+    {% endif %}
+    {% if stats.petitions %}
+    <div class="col-6 col-lg-2">
+      <div class="stat-card" style="background:#dc3545;">
+        <div class="icon"><i class="fas fa-file-alt"></i></div>
+        <div class="number">{{ stats.petitions }}</div>
+        <div class="small">Petitions</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="row g-4">
+    <!-- Recent Notices -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header bg-green text-white d-flex justify-content-between align-items-center">
+          <span><i class="fas fa-bullhorn me-2"></i>Recent Notices</span>
+          <a href="{% url 'notices' %}" class="btn btn-sm btn-outline-light">All</a>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for n in notices %}
+            <li class="list-group-item">
+              <div class="fw-semibold small">{{ n.title }}</div>
+              <div class="text-muted" style="font-size:.75rem;">
+                {{ n.author.get_full_name|default:n.author.username }} · {{ n.created_at|date:"d M Y" }}
+              </div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted small">No notices in your scope yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Projects -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header bg-green text-white d-flex justify-content-between align-items-center">
+          <span><i class="fas fa-hard-hat me-2"></i>Recent Projects</span>
+          <a href="{% url 'projects' %}" class="btn btn-sm btn-outline-light">All</a>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for p in projects %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="fw-semibold small">{{ p.title }}</div>
+                <span class="badge badge-{{ p.status }} text-white ms-2" style="font-size:.65rem;">{{ p.get_status_display }}</span>
+              </div>
+              {% if p.constituency %}<div class="text-muted" style="font-size:.75rem;"><i class="fas fa-map-marker-alt me-1"></i>{{ p.constituency }}</div>{% endif %}
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted small">No projects in your scope yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Petitions -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header bg-green text-white d-flex justify-content-between align-items-center">
+          <span><i class="fas fa-file-alt me-2"></i>Petitions</span>
+          <a href="{% url 'petitions' %}" class="btn btn-sm btn-outline-light">All</a>
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for p in petitions %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="fw-semibold small">{{ p.title }}</div>
+                <span class="badge badge-{{ p.status }} text-white ms-2" style="font-size:.65rem;">{{ p.get_status_display }}</span>
+              </div>
+              <div class="text-muted" style="font-size:.75rem;">{{ p.created_at|date:"d M Y" }}</div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted small">No petitions yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

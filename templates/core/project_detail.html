@@ -1,0 +1,90 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ project.title }} – HonourableLink{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <a href="{% url 'projects' %}" class="btn btn-outline-light btn-sm mb-3">
+      <i class="fas fa-arrow-left me-1"></i>Back to Projects
+    </a>
+    <div class="d-flex align-items-start gap-3 flex-wrap">
+      <div>
+        <h1>{{ project.title }}</h1>
+        <div class="d-flex gap-2 flex-wrap mt-1">
+          <span class="badge badge-{{ project.status }} text-white" style="font-size:.9rem;">{{ project.get_status_display }}</span>
+          {% if project.constituency %}
+          <span class="badge bg-light text-dark" style="font-size:.9rem;"><i class="fas fa-map-marker-alt me-1 text-success"></i>{{ project.constituency }}</span>
+          {% endif %}
+          {% if project.subcounty %}
+          <span class="badge bg-light text-dark" style="font-size:.85rem;">{{ project.subcounty }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header bg-green text-white"><i class="fas fa-info-circle me-2"></i>Project Details</div>
+        <div class="card-body">
+          <p>{{ project.description }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header bg-green text-white"><i class="fas fa-clipboard-list me-2"></i>Summary</div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <tr>
+              <td class="text-muted small fw-semibold">Status</td>
+              <td><span class="badge badge-{{ project.status }} text-white">{{ project.get_status_display }}</span></td>
+            </tr>
+            <tr>
+              <td class="text-muted small fw-semibold">Posted by</td>
+              <td class="small">{{ project.author.get_full_name|default:project.author.username }}</td>
+            </tr>
+            {% if project.budget %}
+            <tr>
+              <td class="text-muted small fw-semibold">Budget</td>
+              <td class="small fw-bold text-success">UGX {{ project.budget|floatformat:0 }}</td>
+            </tr>
+            {% endif %}
+            {% if project.start_date %}
+            <tr>
+              <td class="text-muted small fw-semibold">Start</td>
+              <td class="small">{{ project.start_date|date:"d M Y" }}</td>
+            </tr>
+            {% endif %}
+            {% if project.end_date %}
+            <tr>
+              <td class="text-muted small fw-semibold">End</td>
+              <td class="small">{{ project.end_date|date:"d M Y" }}</td>
+            </tr>
+            {% endif %}
+            {% if project.constituency %}
+            <tr>
+              <td class="text-muted small fw-semibold">Constituency</td>
+              <td class="small">{{ project.constituency }}</td>
+            </tr>
+            {% endif %}
+            {% if project.subcounty %}
+            <tr>
+              <td class="text-muted small fw-semibold">Sub-County</td>
+              <td class="small">{{ project.subcounty }}</td>
+            </tr>
+            {% endif %}
+            <tr>
+              <td class="text-muted small fw-semibold">Date Added</td>
+              <td class="small">{{ project.created_at|date:"d M Y" }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
